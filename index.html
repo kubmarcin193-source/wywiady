@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Historia TRIAGE</title>
+  <meta name="theme-color" content="#020617">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Historia TRIAGE">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <style>
+    :root{
+      --bg:#f3f6fb;--card:#fff;--text:#0f172a;--muted:#64748b;--line:rgba(15,23,42,.14);
+      --blue:#2563eb;--green:#16a34a;--red:#dc2626;--yellow:#eab308;
+      --shadow:0 16px 34px rgba(15,23,42,.10);--radius:18px;--sans:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:var(--sans);background:linear-gradient(180deg,#dbeafe,var(--bg) 280px);color:var(--text)}
+    .wrap{max-width:1250px;margin:18px auto 60px;padding:0 14px}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    h1{margin:0;font-size:20px}.sub{font-size:12px;color:var(--muted);margin-top:3px}.pill{font-size:12px;font-weight:900;padding:7px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;white-space:nowrap}
+    .grid{display:grid;grid-template-columns:340px 1fr;gap:16px;margin-top:16px;align-items:start}
+    @media(max-width:900px){.grid{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column}.pill{white-space:normal}}
+    .card{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;overflow:hidden}
+    .card h2{font-size:13px;text-transform:uppercase;letter-spacing:.8px;margin:0 0 12px;color:#334155;background:#eff6ff;border-radius:12px;padding:9px 10px}
+    label{display:block;font-size:12px;color:var(--muted);font-weight:900;margin:0 0 6px}
+    input,select,textarea{width:100%;font:inherit;font-size:15px;border:1px solid rgba(15,23,42,.18);border-radius:12px;background:#fff;padding:10px 12px;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:#60a5fa;box-shadow:0 0 0 4px rgba(96,165,250,.18)}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}@media(max-width:650px){.row{grid-template-columns:1fr}}
+    .btn{border:0;border-radius:12px;padding:10px 12px;font-weight:900;cursor:pointer;background:#e2e8f0;color:#0f172a;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+    .btn:hover{filter:brightness(.97);box-shadow:0 8px 18px rgba(15,23,42,.10)}.btn.primary{background:var(--blue);color:#fff}.btn.green{background:var(--green);color:#fff}.btn.red{background:var(--red);color:#fff}.btn.yellow{background:var(--yellow);color:#111827}.btn.small{padding:7px 9px;font-size:12px;border-radius:10px}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions .btn{flex:1 1 auto}
+    .filebox{border:2px dashed rgba(37,99,235,.35);border-radius:16px;background:#eff6ff;padding:14px;text-align:center;margin-bottom:12px}.filebox input{background:#fff}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.stat{border:1px solid var(--line);border-radius:14px;background:#fff;padding:10px}.stat b{font-size:20px}.stat span{display:block;color:var(--muted);font-size:12px;font-weight:800}
+    .tree{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto;padding-right:3px}.tree-btn{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px;display:flex;justify-content:space-between;gap:10px;cursor:pointer;font-weight:900}.count{font-size:12px;color:var(--muted);font-weight:900}
+    .toolbar{display:grid;grid-template-columns:1.4fr .8fr .8fr .8fr .8fr;gap:10px;margin-bottom:12px}@media(max-width:950px){.toolbar{grid-template-columns:1fr 1fr}.toolbar .wide{grid-column:1/-1}}@media(max-width:650px){.toolbar{grid-template-columns:1fr}}
+    table{width:100%;border-collapse:separate;border-spacing:0 8px}th{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);text-align:left;padding:0 8px}td{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top}td:first-child{border-left:1px solid var(--line);border-radius:12px 0 0 12px}td:last-child{border-right:1px solid var(--line);border-radius:0 12px 12px}.patient{font-weight:900}.reason{max-width:420px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.muted{color:var(--muted);font-size:12px}.empty{text-align:center;color:var(--muted);padding:26px;border:1px dashed var(--line);border-radius:16px;background:#fff}
+    .modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:200}.modal.open{display:flex}.modal-card{width:min(980px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:20px;box-shadow:0 30px 90px rgba(0,0,0,.35);padding:16px}.modal-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}.modal-title{font-size:18px;font-weight:1000}.summary{white-space:pre-wrap;border:1px dashed var(--line);border-radius:14px;background:#f8fafc;padding:12px;line-height:1.35}.badge{display:inline-flex;align-items:center;border:1px solid var(--line);background:#f8fafc;border-radius:999px;padding:4px 8px;font-size:12px;font-weight:900;color:#334155;margin:2px}
+    .login-screen{position:fixed;inset:0;background:#020617;display:flex;align-items:center;justify-content:center;padding:20px;z-index:99999}.login-card{width:min(420px,100%);background:#0f172a;border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.6)}.login-title{font-size:24px;font-weight:1000;color:#fff;text-align:center;margin-bottom:8px}.login-sub{text-align:center;color:#94a3b8;font-size:14px;margin-bottom:18px}.login-card input{background:#020617;color:#fff;border-color:rgba(255,255,255,.12)}.login-card button{width:100%;margin-top:14px;padding:14px;border:0;border-radius:14px;background:#2563eb;color:#fff;font-weight:1000;font-size:16px;cursor:pointer}.login-error{display:none;margin-top:12px;color:#f87171;text-align:center;font-weight:900}
+    .edit-form{display:grid;gap:10px}.edit-form textarea{min-height:220px;resize:vertical}.edit-title{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:#334155;font-weight:1000;margin:12px 0 4px}.edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:650px){.edit-grid{grid-template-columns:1fr}}
+    .print-only{display:none}
+
+
+    /* === POPRAWKI MOBILNE — nic nie ucina na telefonie === */
+    html,body{width:100%;max-width:100%;overflow-x:hidden}
+    .wrap{width:100%;max-width:1250px;overflow-x:hidden}
+    #tableWrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+    table{min-width:900px}
+    .summary{overflow-wrap:anywhere;word-break:break-word}
+    .modal-card{max-width:100%;overflow-x:hidden}
+    .modal-body,.modal-head{max-width:100%}
+    input,select,textarea{font-size:16px}
+
+    @media(max-width:650px){
+      body{background:linear-gradient(180deg,#dbeafe,var(--bg) 220px)}
+      .wrap{margin:10px auto 35px;padding:0 10px}
+      .topbar{padding:12px;gap:8px}
+      h1{font-size:18px;line-height:1.2}
+      .sub{font-size:11px;line-height:1.35}
+      .pill{width:100%;text-align:center;white-space:normal}
+      .card{padding:10px;border-radius:14px}
+      .card h2{font-size:12px;padding:8px 9px}
+      .stats{grid-template-columns:1fr}
+      .actions{flex-direction:column}
+      .actions .btn{width:100%;flex:1 1 100%}
+      .btn{min-height:42px}
+      .tree{max-height:300px}
+      .tree-btn{padding:9px;font-size:14px}
+      th{font-size:11px}
+      td{font-size:13px;padding:8px 7px}
+      .patient{font-size:14px}
+      .reason{max-width:none;white-space:normal;overflow:visible;text-overflow:clip}
+      .modal{padding:8px;align-items:flex-start;overflow:auto}
+      .modal-card{width:100%;max-height:none;margin:8px 0;padding:12px;border-radius:16px}
+      .modal-head{flex-direction:column;gap:8px}
+      .modal-title{font-size:16px}
+      .summary{font-size:14px;line-height:1.4}
+      .badge{max-width:100%;overflow-wrap:anywhere;white-space:normal}
+      .filebox{padding:10px}
+    }
+
+    @media print{body{background:#fff!important;color:#000!important;font-size:12px}.wrap,.modal,.login-screen{display:none!important}.print-only{display:block!important}@page{size:A4;margin:10mm}table{border-collapse:collapse;border-spacing:0}th,td{border:1px solid #000!important;border-radius:0!important;background:#fff!important;padding:5px!important}pre{white-space:pre-wrap;font-family:Arial,sans-serif}}
+  </style>
+</head>
+<body>
+  <div id="printArea" class="print-only"></div>
+
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-title">🔒 Historia TRIAGE</div>
+      <div class="login-sub">Dostęp chroniony hasłem</div>
+      <input id="loginPassword" type="password" placeholder="Wpisz hasło" autofocus>
+      <button id="btnLogin" type="button">ZALOGUJ</button>
+      <div id="loginError" class="login-error">❌ Nieprawidłowe hasło</div>
+    </div>
+  </div>
+
+  <div id="app" style="display:none">
+    <div class="wrap">
+      <div class="topbar">
+        <div>
+          <h1>📚 Historia TRIAGE</h1>
+          <div class="sub">Import plików, wyszukiwanie, podział na lata i miesiące, wydruk wywiadów i list pacjentów</div>
+        </div>
+        <div class="pill" id="statusPill">0 wpisów</div>
+      </div>
+
+      <div class="grid">
+        <aside class="card">
+          <h2>Import i dane</h2>
+          <div class="filebox">
+            <label for="fileInput">Wczytaj pliki JSON / TXT / HTML</label>
+            <input id="fileInput" type="file" multiple accept=".json,.txt,.html,.htm,application/json,text/plain,text/html">
+            <div class="muted" style="margin-top:8px">Możesz zaznaczyć wiele plików naraz.</div>
+          </div>
+          <div class="actions">
+            <button class="btn green" id="btnSaveLocal">💾 Zapisz lokalnie</button>
+            <button class="btn" id="btnExport">⬇️ Eksport JSON</button>
+            <button class="btn red" id="btnClearAll">🗑 Wyczyść bazę</button>
+          </div>
+          <div class="stats">
+            <div class="stat"><b id="statAll">0</b><span>Wszystkie wpisy</span></div>
+            <div class="stat"><b id="statShown">0</b><span>Widoczne</span></div>
+          </div>
+          <div style="margin-top:14px">
+            <h2>Podział</h2>
+            <div class="tree" id="tree"></div>
+          </div>
+        </aside>
+
+        <main class="card">
+          <h2>Wyszukiwanie i lista</h2>
+          <div class="toolbar">
+            <div class="wide">
+              <label>Szukaj po pacjencie, PESEL, powodzie, parametrach, treści wywiadu</label>
+              <input id="searchInput" type="text" placeholder="np. Kowalski, ACS, duszność, 160/90...">
+            </div>
+            <div><label>Rok</label><select id="yearFilter"><option value="">Wszystkie</option></select></div>
+            <div><label>Miesiąc</label><select id="monthFilter"><option value="">Wszystkie</option></select></div>
+            <div><label>Od daty</label><input id="dateFrom" type="date"></div>
+            <div><label>Do daty</label><input id="dateTo" type="date"></div>
+          </div>
+          <div class="actions" style="margin-bottom:10px">
+            <button class="btn primary" id="btnPrintList">🖨️ Drukuj listę z okresu</button>
+            <button class="btn yellow" id="btnResetFilters">↩️ Reset filtrów</button>
+          </div>
+          <div id="tableWrap"></div>
+        </main>
+      </div>
+    </div>
+
+    <div class="modal" id="previewModal" aria-hidden="true">
+      <div class="modal-card">
+        <div class="modal-head">
+          <div>
+            <div class="modal-title" id="modalTitle">Podgląd wywiadu</div>
+            <div class="muted" id="modalMeta"></div>
+          </div>
+          <div class="actions" style="margin:0">
+            <button class="btn green small" id="btnEditOne">✏️ Edytuj</button>
+            <button class="btn primary small" id="btnPrintOne">🖨️ Drukuj</button>
+            <button class="btn small" id="btnCloseModal">Zamknij</button>
+          </div>
+        </div>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function(){
+  var APP_PASSWORD = 'MK123!';
+  var STORAGE_KEY = 'triage_history_app_v2';
+  var MONTHS = ['Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec','Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień'];
+  var records = [];
+  var filtered = [];
+  var activePreviewId = null;
+
+  function el(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function uid(){ return 'r_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,9); }
+  function todayISO(){ var d=new Date(); return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); }
+
+  function normalizeDate(v){
+    if(!v) return '';
+    var s = String(v).trim();
+    if(s.length >= 10 && s.charAt(4) === '-' && s.charAt(7) === '-'){
+      var y = s.slice(0,4), m = s.slice(5,7), d = s.slice(8,10);
+      if(!isNaN(Number(y)) && !isNaN(Number(m)) && !isNaN(Number(d))) return y + '-' + m + '-' + d;
+    }
+    var cleaned = s.replace(/\./g,'-').replace(/\//g,'-');
+    var parts = cleaned.split('-');
+    if(parts.length >= 3){
+      var a = parts[0].trim(), b = parts[1].trim(), c = parts[2].trim().slice(0,4);
+      if(a.length <= 2 && b.length <= 2 && c.length === 4) return c + '-' + pad(b) + '-' + pad(a);
+    }
+    var parsed = new Date(s);
+    if(!isNaN(parsed.getTime())) return parsed.getFullYear() + '-' + pad(parsed.getMonth()+1) + '-' + pad(parsed.getDate());
+    return '';
+  }
+
+  function extractDateFromSummary(text){
+    if(!text) return '';
+    var lines = String(text).split('\n');
+    for(var i=0;i<lines.length;i++){
+      var low = lines[i].toLowerCase();
+      if(low.indexOf('data') >= 0 || low.indexOf('wywiad') >= 0 || low.indexOf('triage') >= 0){
+        var found = normalizeDate(lines[i]);
+        if(found) return found;
+      }
+    }
+    for(var j=0;j<lines.length;j++){
+      var any = normalizeDate(lines[j]);
+      if(any) return any;
+    }
+    return '';
+  }
+
+  function pick(obj, keys){
+    if(!obj || typeof obj !== 'object') return '';
+    for(var i=0;i<keys.length;i++){
+      var k = keys[i];
+      if(obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== '') return obj[k];
+    }
+    return '';
+  }
+
+  function parseFromSummary(text,label){
+    if(!text) return '';
+    var lines = String(text).split('\n');
+    var target = String(label).toLowerCase();
+    for(var i=0;i<lines.length;i++){
+      var line = lines[i];
+      var low = line.toLowerCase();
+      if(low.indexOf(target.toLowerCase()) >= 0 && line.indexOf(':') >= 0){
+        return line.split(':').slice(1).join(':').trim();
+      }
+    }
+    return '';
+  }
+
+  function makeVitals(raw, summary){
+    var fields = raw && raw.fields ? raw.fields : {};
+    var bp = String(raw.bp || raw.rr || raw.cisnienie || fields.bp || fields.rr || '').trim() || parseFromSummary(summary,'Ciśnienie') || parseFromSummary(summary,'RR');
+    var hr = String(raw.hr || raw.tetno || raw['tętno'] || fields.hr || '').trim() || parseFromSummary(summary,'Tętno') || parseFromSummary(summary,'HR');
+    var spo2 = String(raw.spo2 || raw.saturacja || fields.spo2 || '').trim() || parseFromSummary(summary,'Saturacja') || parseFromSummary(summary,'SpO2') || parseFromSummary(summary,'SpO₂');
+    var temp = String(raw.temp || raw.temperatura || fields.temp || '').trim() || parseFromSummary(summary,'Temperatura');
+    var glucose = String(raw.glucose || raw.glikemia || fields.glucose || '').trim() || parseFromSummary(summary,'Glikemia') || parseFromSummary(summary,'Glukoza');
+    var avpu = String(raw.avpu || fields.avpu || '').trim() || parseFromSummary(summary,'AVPU');
+    return {bp:bp,hr:hr,spo2:spo2,temp:temp,glucose:glucose,avpu:avpu};
+  }
+
+  function vitalLine(label,value,unit){
+    var v = String(value == null ? '' : value).trim();
+    return v ? label + ': ' + v + (unit || '') : '';
+  }
+
+  function vitalsText(v){
+    if(!v) return '';
+    var list = [
+      vitalLine('RR',v.bp,''),
+      vitalLine('HR',v.hr,''),
+      vitalLine('SpO2',v.spo2,(v.spo2 && String(v.spo2).indexOf('%') < 0) ? '%' : ''),
+      vitalLine('Temp',v.temp,(v.temp && String(v.temp).indexOf('°') < 0) ? '°C' : ''),
+      vitalLine('Glikemia',v.glucose,(v.glucose && String(v.glucose).toLowerCase().indexOf('mg') < 0) ? ' mg/dl' : ''),
+      vitalLine('AVPU',v.avpu,'')
+    ];
+    return list.filter(Boolean).join(' | ');
+  }
+
+  function deepFind(obj, names){
+    if(!obj || typeof obj !== 'object') return '';
+    var wanted = names.map(function(x){ return String(x).toLowerCase(); });
+    var found = '';
+    function walk(o, depth){
+      if(found || !o || typeof o !== 'object' || depth > 5) return;
+      Object.keys(o).forEach(function(k){
+        if(found) return;
+        var v = o[k];
+        var kl = String(k).toLowerCase();
+        if(wanted.indexOf(kl) >= 0 && v !== null && v !== undefined && typeof v !== 'object' && String(v).trim() !== ''){
+          found = String(v).trim();
+          return;
+        }
+        if(v && typeof v === 'object') walk(v, depth + 1);
+      });
+    }
+    walk(obj,0);
+    return found;
+  }
+
+  function prettyKey(k){
+    var map = {
+      name:'Pacjent', patientName:'Pacjent', imieNazwisko:'Pacjent', imie_i_nazwisko:'Pacjent', pacjent:'Pacjent', patient:'Pacjent',
+      age:'Wiek', wiek:'Wiek', sex:'Płeć', plec:'Płeć', 'płeć':'Płeć', pesel:'PESEL', PESEL:'PESEL',
+      date:'Data', data:'Data', triageDate:'Data TRIAGE', createdAt:'Utworzono', created:'Utworzono', timestamp:'Czas', ts:'Czas',
+      chief:'Powód zgłoszenia', powod:'Powód zgłoszenia', 'powód':'Powód zgłoszenia', reason:'Powód zgłoszenia', complaint:'Powód zgłoszenia', powodZgloszenia:'Powód zgłoszenia', powod_zgloszenia:'Powód zgłoszenia',
+      bp:'RR', rr:'RR', cisnienie:'Ciśnienie', hr:'HR', tetno:'Tętno', 'tętno':'Tętno', spo2:'SpO2', saturacja:'Saturacja', temp:'Temperatura', temperatura:'Temperatura', glucose:'Glikemia', glikemia:'Glikemia', avpu:'AVPU',
+      summary:'Wywiad', podsumowanie:'Wywiad', wywiad:'Wywiad', text:'Treść', content:'Treść', body:'Treść', opis:'Opis'
+    };
+    if(map[k]) return map[k];
+    return String(k).replace(/_/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/^./,function(c){return c.toUpperCase();});
+  }
+
+  function valueToText(v){
+    if(v === null || v === undefined) return '';
+    if(typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean') return String(v).trim();
+    if(Array.isArray(v)){
+      return v.map(valueToText).filter(Boolean).join(', ');
+    }
+    if(typeof v === 'object'){
+      return Object.keys(v).map(function(k){
+        var txt = valueToText(v[k]);
+        return txt ? prettyKey(k) + ': ' + txt : '';
+      }).filter(Boolean).join('\n');
+    }
+    return '';
+  }
+
+
+  function removeDiagnosisLines(text){
+    return String(text || '').split('\n').filter(function(line){
+      var low = line.trim().toLowerCase();
+      return !(low.indexOf('rozpoznanie:') === 0 || low.indexOf('rozpoznania:') === 0 || low.indexOf('diagnosis:') === 0 || low.indexOf('icd:') === 0 || low.indexOf('dx:') === 0);
+    }).join('\n').trim();
+  }
+
+  function buildReadableSummary(raw, existing){
+    var txt = String(existing || '').trim();
+    if(txt && txt.charAt(0) !== '{' && txt.charAt(0) !== '[') return txt;
+
+    var skip = {id:1, raw:1, fileName:1, diagnosis:1, rozpoznanie:1, rozpoznania:1, icd:1, dx:1, outcome:1};
+    var priority = ['date','data','triageDate','start','triageStart','startTime','end','triageEnd','endTime','name','patientName','imieNazwisko','imie_i_nazwisko','pacjent','patient','age','wiek','sex','plec','płeć','pesel','PESEL','chief','powod','powód','reason','complaint','powodZgloszenia','powod_zgloszenia','bp','rr','cisnienie','hr','tetno','tętno','spo2','saturacja','temp','temperatura','glucose','glikemia','avpu','summary','podsumowanie','wywiad','text','content','body','opis'];
+    var used = {};
+    var lines = [];
+
+    function addLine(k,v){
+      if(skip[k]) return;
+      var t = valueToText(v);
+      if(!t) return;
+      if(t.charAt(0) === '{' || t.charAt(0) === '['){
+        try { t = valueToText(JSON.parse(t)); } catch(e) {}
+      }
+      lines.push(prettyKey(k) + ': ' + t);
+    }
+
+    priority.forEach(function(k){
+      if(raw && Object.prototype.hasOwnProperty.call(raw,k)){ used[k]=1; addLine(k,raw[k]); }
+      if(raw && raw.fields && Object.prototype.hasOwnProperty.call(raw.fields,k)){ used['fields.'+k]=1; addLine(k,raw.fields[k]); }
+    });
+
+    Object.keys(raw || {}).forEach(function(k){
+      if(k === 'fields') return;
+      if(used[k]) return;
+      addLine(k,raw[k]);
+    });
+    if(raw && raw.fields){
+      Object.keys(raw.fields).forEach(function(k){
+        if(used['fields.'+k]) return;
+        addLine(k,raw.fields[k]);
+      });
+    }
+
+    return lines.length ? lines.join('\n') : txt;
+  }
+
+  function normalizeRecord(raw,fileName){
+    raw = raw || {};
+    var fields = raw.fields || {};
+    var summaryRaw = String(pick(raw,['summary','podsumowanie','wywiad','text','content','body','opis']) || deepFind(raw,['summary','podsumowanie','wywiad','text','content','body','opis']) || '');
+    var summary = removeDiagnosisLines(buildReadableSummary(raw, summaryRaw));
+    var date = normalizeDate(pick(raw,['date','data','triageDate','createdAt','created','timestamp','ts'])) || normalizeDate(pick(fields,['date','data','triageDate','createdAt','created','timestamp','ts'])) || normalizeDate(deepFind(raw,['date','data','triageDate','createdAt','created','timestamp','ts'])) || extractDateFromSummary(summary) || todayISO();
+    var name = String(pick(raw,['name','patientName','imieNazwisko','imie_i_nazwisko','pacjent','patient']) || fields.name || deepFind(raw,['name','patientName','imieNazwisko','imie_i_nazwisko','pacjent','patient']) || parseFromSummary(summary,'Pacjent') || 'NN').trim();
+    var age = String(pick(raw,['age','wiek']) || fields.age || deepFind(raw,['age','wiek']) || parseFromSummary(summary,'Wiek') || '').trim();
+    var sex = String(pick(raw,['sex','plec','płeć']) || fields.sex || deepFind(raw,['sex','plec','płeć']) || '').trim();
+    var pesel = String(pick(raw,['pesel','PESEL']) || fields.pesel || deepFind(raw,['pesel','PESEL']) || '').trim();
+    var chief = String(pick(raw,['chief','powod','powód','reason','complaint','powodZgloszenia','powod_zgloszenia']) || fields.chief || deepFind(raw,['chief','powod','powód','reason','complaint','powodZgloszenia','powod_zgloszenia']) || parseFromSummary(summary,'Powód zgłoszenia') || '').trim();
+    var start = String(pick(raw,['start','triageStart','startTime']) || fields.triageStart || fields.start || deepFind(raw,['start','triageStart','startTime']) || '').trim();
+    var end = String(pick(raw,['end','triageEnd','endTime']) || fields.triageEnd || fields.end || deepFind(raw,['end','triageEnd','endTime']) || '').trim();
+    var vitals = makeVitals(raw,summary);
+    return {id:raw.id || uid(),fileName:fileName || '',date:date,start:start,end:end,name:name,age:age,sex:sex,pesel:pesel,chief:chief,vitals:vitals,summary:summary || 'Brak treści wywiadu',raw:raw};
+  }
+
+  function extractJsonObjectsFromText(text){
+    var trimmed = String(text || '').trim();
+    try{
+      var parsed = JSON.parse(trimmed);
+      if(Array.isArray(parsed)) return parsed;
+      if(parsed && Array.isArray(parsed.history)) return parsed.history;
+      if(parsed && Array.isArray(parsed.records)) return parsed.records;
+      if(parsed && Array.isArray(parsed.items)) return parsed.items;
+      if(parsed && typeof parsed === 'object') return [parsed];
+    }catch(e){}
+    var start = trimmed.indexOf('[{');
+    var end = trimmed.lastIndexOf('}]');
+    if(start >= 0 && end > start){
+      try{ return JSON.parse(trimmed.slice(start,end+2)); }catch(e2){}
+    }
+    return [{summary:trimmed,date:todayISO(),name:'Import TXT'}];
+  }
+
+  function dedupe(){
+    var seen = {};
+    records = records.filter(function(r){
+      var key = [r.date,r.name,r.pesel,r.age,r.chief,String(r.summary).slice(0,80)].join('|').toLowerCase();
+      if(seen[key]) return false;
+      seen[key] = true;
+      return true;
+    });
+  }
+
+  function saveLocal(){ localStorage.setItem(STORAGE_KEY,JSON.stringify(records)); }
+  function loadLocal(){
+    try{
+      var arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      records = Array.isArray(arr) ? arr.map(function(x){ return normalizeRecord(x.raw || x,x.fileName || 'localStorage'); }) : [];
+    }catch(e){ records = []; }
+  }
+
+  function getYear(date){ return date ? String(date).slice(0,4) : 'Brak daty'; }
+  function getMonth(date){ return date ? String(date).slice(5,7) : ''; }
+  function monthName(mm){ var i = Number(mm)-1; return MONTHS[i] || 'Brak miesiąca'; }
+
+  function applyFilters(){
+    var q = el('searchInput').value.trim().toLowerCase();
+    var y = el('yearFilter').value;
+    var m = el('monthFilter').value;
+    var from = el('dateFrom').value;
+    var to = el('dateTo').value;
+    filtered = records.filter(function(r){
+      if(y && getYear(r.date) !== y) return false;
+      if(m && getMonth(r.date) !== m) return false;
+      if(from && r.date < from) return false;
+      if(to && r.date > to) return false;
+      if(q){
+        var hay = [r.name,r.pesel,r.age,r.sex,r.chief,vitalsText(r.vitals),r.summary,r.fileName,r.date].join(' ').toLowerCase();
+        if(hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    }).sort(function(a,b){ return String(b.date).localeCompare(String(a.date)) || String(a.name).localeCompare(String(b.name)); });
+  }
+
+  function renderFilters(){
+    var yearsObj = {};
+    records.forEach(function(r){ yearsObj[getYear(r.date)] = true; });
+    var years = Object.keys(yearsObj).sort(function(a,b){ return b.localeCompare(a); });
+    var oldYear = el('yearFilter').value;
+    el('yearFilter').innerHTML = '<option value="">Wszystkie</option>' + years.map(function(y){ return '<option value="'+esc(y)+'">'+esc(y)+'</option>'; }).join('');
+    if(years.indexOf(oldYear) >= 0) el('yearFilter').value = oldYear;
+
+    var monthsObj = {};
+    records.forEach(function(r){ var mm=getMonth(r.date); if(mm) monthsObj[mm]=true; });
+    var months = Object.keys(monthsObj).sort();
+    var oldMonth = el('monthFilter').value;
+    el('monthFilter').innerHTML = '<option value="">Wszystkie</option>' + months.map(function(mm){ return '<option value="'+esc(mm)+'">'+esc(monthName(mm))+'</option>'; }).join('');
+    if(months.indexOf(oldMonth) >= 0) el('monthFilter').value = oldMonth;
+  }
+
+  function renderTree(){
+    var groups = {};
+    records.forEach(function(r){
+      var y = getYear(r.date); var m = getMonth(r.date) || '00';
+      if(!groups[y]) groups[y] = {};
+      if(!groups[y][m]) groups[y][m] = 0;
+      groups[y][m]++;
+    });
+    var years = Object.keys(groups).sort(function(a,b){ return b.localeCompare(a); });
+    if(!years.length){ el('tree').innerHTML = '<div class="empty">Brak danych</div>'; return; }
+    var html = '';
+    years.forEach(function(y){
+      var months = Object.keys(groups[y]).sort(function(a,b){ return b.localeCompare(a); });
+      var total = months.reduce(function(s,mm){ return s + groups[y][mm]; },0);
+      html += '<button class="tree-btn" data-year="'+esc(y)+'"><span>📅 '+esc(y)+'</span><span class="count">'+total+'</span></button>';
+      months.forEach(function(mm){
+        html += '<button class="tree-btn" data-year="'+esc(y)+'" data-month="'+esc(mm)+'"><span>↳ '+esc(monthName(mm))+'</span><span class="count">'+groups[y][mm]+'</span></button>';
+      });
+    });
+    el('tree').innerHTML = html;
+    Array.prototype.forEach.call(el('tree').querySelectorAll('.tree-btn'),function(btn){
+      btn.addEventListener('click',function(){
+        el('yearFilter').value = btn.getAttribute('data-year') || '';
+        el('monthFilter').value = btn.getAttribute('data-month') || '';
+        render();
+      });
+    });
+  }
+
+  function renderTable(){
+    if(!filtered.length){ el('tableWrap').innerHTML = '<div class="empty">Brak wpisów dla wybranych filtrów.</div>'; return; }
+    var rows = filtered.map(function(r){
+      return '<tr>'+
+        '<td><b>'+esc(r.date)+'</b><div class="muted">'+esc([r.start,r.end].filter(Boolean).join('–'))+'</div></td>'+
+        '<td><div class="patient">'+esc(r.name || 'NN')+'</div><div class="muted">'+esc(r.pesel || r.fileName || '')+'</div></td>'+
+        '<td>'+esc(r.age || '—')+'</td>'+
+        '<td><div class="muted">'+esc(vitalsText(r.vitals) || '—')+'</div></td>'+
+        '<td><div class="reason" title="'+esc(r.chief)+'">'+esc(r.chief || '—')+'</div></td>'+
+        '<td><div class="actions" style="margin:0"><button class="btn primary small" data-preview="'+esc(r.id)+'">Podgląd</button><button class="btn green small" data-edit="'+esc(r.id)+'">Edytuj</button><button class="btn small" data-print="'+esc(r.id)+'">Drukuj</button><button class="btn red small" data-delete="'+esc(r.id)+'">Usuń</button></div></td>'+
+      '</tr>';
+    }).join('');
+    el('tableWrap').innerHTML = '<table><thead><tr><th>Data</th><th>Pacjent</th><th>Wiek</th><th>Parametry</th><th>Powód zgłoszenia</th><th>Akcje</th></tr></thead><tbody>'+rows+'</tbody></table>';
+    Array.prototype.forEach.call(el('tableWrap').querySelectorAll('[data-preview]'),function(b){ b.addEventListener('click',function(){ openPreview(b.getAttribute('data-preview')); }); });
+    Array.prototype.forEach.call(el('tableWrap').querySelectorAll('[data-edit]'),function(b){ b.addEventListener('click',function(){ openEdit(b.getAttribute('data-edit')); }); });
+    Array.prototype.forEach.call(el('tableWrap').querySelectorAll('[data-print]'),function(b){ b.addEventListener('click',function(){ printOne(b.getAttribute('data-print')); }); });
+    Array.prototype.forEach.call(el('tableWrap').querySelectorAll('[data-delete]'),function(b){ b.addEventListener('click',function(){ deleteOne(b.getAttribute('data-delete')); }); });
+  }
+
+  function renderStats(){
+    el('statusPill').textContent = records.length + ' wpisów';
+    el('statAll').textContent = records.length;
+    el('statShown').textContent = filtered.length;
+  }
+
+  function render(){ renderFilters(); applyFilters(); renderStats(); renderTree(); renderTable(); }
+
+  function resetFilters(){
+    el('searchInput').value=''; el('yearFilter').value=''; el('monthFilter').value=''; el('dateFrom').value=''; el('dateTo').value=''; render();
+  }
+
+  function openPreview(id){
+    var r = records.find(function(x){ return x.id === id; });
+    if(!r) return;
+    activePreviewId = id;
+    el('modalTitle').textContent = r.name || 'NN';
+    el('modalMeta').textContent = ((r.date || 'brak daty') + ' ' + (r.start || '') + (r.end ? '-' + r.end : '')).trim();
+    el('modalBody').innerHTML = '<div style="margin-bottom:10px"><span class="badge">Wiek: '+esc(r.age || '—')+'</span><span class="badge">Płeć: '+esc(r.sex || '—')+'</span><span class="badge">PESEL: '+esc(r.pesel || '—')+'</span></div>'+
+      '<label>Powód zgłoszenia</label><div class="summary" style="margin-bottom:10px">'+esc(r.chief || '—')+'</div>'+
+      '<label>Parametry życiowe</label><div class="summary" style="margin-bottom:10px">'+esc(vitalsText(r.vitals) || '—')+'</div>'+
+      '<label>Pełny wywiad</label><div class="summary">'+esc(r.summary || 'Brak treści')+'</div>';
+    el('previewModal').classList.add('open');
+  }
+
+  function openEdit(id){
+    var r = records.find(function(x){ return x.id === id; });
+    if(!r) return;
+    activePreviewId = id;
+    el('modalTitle').textContent = 'Edycja wpisu';
+    el('modalMeta').textContent = (r.name || 'NN') + ' — ' + (r.date || 'brak daty');
+    el('modalBody').innerHTML = '<div class="edit-form">'+
+      '<div class="edit-title">Dane podstawowe</div>'+
+      '<div class="edit-grid">'+
+        '<div><label>Data</label><input id="editDate" type="date" value="'+esc(r.date || '')+'"></div>'+
+        '<div><label>Godzina od</label><input id="editStart" type="time" value="'+esc(r.start || '')+'"></div>'+
+        '<div><label>Godzina do</label><input id="editEnd" type="time" value="'+esc(r.end || '')+'"></div>'+
+        '<div><label>Pacjent</label><input id="editName" type="text" value="'+esc(r.name || '')+'"></div>'+
+        '<div><label>Wiek</label><input id="editAge" type="text" value="'+esc(r.age || '')+'"></div>'+
+        '<div><label>Płeć</label><input id="editSex" type="text" value="'+esc(r.sex || '')+'"></div>'+
+        '<div><label>PESEL</label><input id="editPesel" type="text" value="'+esc(r.pesel || '')+'"></div>'+
+      '</div>'+
+      '<div><label>Powód zgłoszenia</label><textarea id="editChief">'+esc(r.chief || '')+'</textarea></div>'+
+      '<div class="edit-title">Parametry życiowe</div>'+
+      '<div class="edit-grid">'+
+        '<div><label>RR</label><input id="editBp" type="text" value="'+esc(r.vitals && r.vitals.bp || '')+'"></div>'+
+        '<div><label>HR</label><input id="editHr" type="text" value="'+esc(r.vitals && r.vitals.hr || '')+'"></div>'+
+        '<div><label>SpO2</label><input id="editSpo2" type="text" value="'+esc(r.vitals && r.vitals.spo2 || '')+'"></div>'+
+        '<div><label>Temperatura</label><input id="editTemp" type="text" value="'+esc(r.vitals && r.vitals.temp || '')+'"></div>'+
+        '<div><label>Glikemia</label><input id="editGlucose" type="text" value="'+esc(r.vitals && r.vitals.glucose || '')+'"></div>'+
+        '<div><label>AVPU</label><input id="editAvpu" type="text" value="'+esc(r.vitals && r.vitals.avpu || '')+'"></div>'+
+      '</div>'+
+      '<div class="edit-title">Pełny wywiad</div>'+
+      '<div><label>Treść wywiadu</label><textarea id="editSummary">'+esc(r.summary || '')+'</textarea></div>'+
+      '<div class="actions"><button class="btn green" id="btnSaveEdit" type="button">💾 Zapisz zmiany</button><button class="btn" id="btnCancelEdit" type="button">Anuluj</button></div>'+
+    '</div>';
+    el('previewModal').classList.add('open');
+    el('btnSaveEdit').addEventListener('click',saveEdit);
+    el('btnCancelEdit').addEventListener('click',function(){ openPreview(id); });
+  }
+
+  function saveEdit(){
+    if(!activePreviewId) return;
+    var r = records.find(function(x){ return x.id === activePreviewId; });
+    if(!r) return;
+    r.date = normalizeDate(el('editDate').value) || todayISO();
+    r.start = el('editStart').value.trim();
+    r.end = el('editEnd').value.trim();
+    r.name = el('editName').value.trim() || 'NN';
+    r.age = el('editAge').value.trim();
+    r.sex = el('editSex').value.trim();
+    r.pesel = el('editPesel').value.trim();
+    r.chief = el('editChief').value.trim();
+    r.vitals = {
+      bp: el('editBp').value.trim(),
+      hr: el('editHr').value.trim(),
+      spo2: el('editSpo2').value.trim(),
+      temp: el('editTemp').value.trim(),
+      glucose: el('editGlucose').value.trim(),
+      avpu: el('editAvpu').value.trim()
+    };
+    r.summary = removeDiagnosisLines(el('editSummary').value.trim()) || 'Brak treści wywiadu';
+    r.raw = Object.assign({}, r.raw || {}, {
+      id:r.id,date:r.date,start:r.start,end:r.end,name:r.name,age:r.age,sex:r.sex,pesel:r.pesel,
+      chief:r.chief,summary:r.summary,
+      bp:r.vitals.bp,hr:r.vitals.hr,spo2:r.vitals.spo2,temp:r.vitals.temp,glucose:r.vitals.glucose,avpu:r.vitals.avpu
+    });
+    saveLocal();
+    render();
+    openPreview(r.id);
+  }
+
+  function closePreview(){ el('previewModal').classList.remove('open'); activePreviewId = null; }
+
+  function deleteOne(id){
+    var r = records.find(function(x){ return x.id === id; });
+    if(!r) return;
+    var label = [r.date || 'brak daty', r.name || 'NN', r.chief || ''].filter(Boolean).join(' — ');
+    if(!confirm('Usunąć ten wpis?\n\n' + label)) return;
+    records = records.filter(function(x){ return x.id !== id; });
+    if(activePreviewId === id) closePreview();
+    saveLocal();
+    render();
+  }
+
+  function printOne(id){
+    var r = records.find(function(x){ return x.id === id; });
+    if(!r) return;
+    el('printArea').innerHTML = '<h2>Wywiad TRIAGE</h2><p><b>Data:</b> '+esc(r.date)+' '+esc([r.start,r.end].filter(Boolean).join('–'))+'</p>'+
+      '<p><b>Pacjent:</b> '+esc(r.name || 'NN')+' &nbsp; <b>Wiek:</b> '+esc(r.age || '—')+' &nbsp; <b>Płeć:</b> '+esc(r.sex || '—')+' &nbsp; <b>PESEL:</b> '+esc(r.pesel || '—')+'</p>'+
+      '<p><b>Powód zgłoszenia:</b> '+esc(r.chief || '—')+'</p><p><b>Parametry życiowe:</b> '+esc(vitalsText(r.vitals) || '—')+'</p><hr><pre>'+esc(r.summary || 'Brak treści')+'</pre>';
+    window.print();
+  }
+
+  function printList(){
+    applyFilters();
+    var rows = filtered.map(function(r){ return '<tr><td>'+esc(r.date)+'</td><td>'+esc(r.name || 'NN')+'</td><td>'+esc(r.age || '—')+'</td><td>'+esc(r.chief || '—')+'</td></tr>'; }).join('');
+    el('printArea').innerHTML = '<h2>Lista pacjentów TRIAGE</h2><p><b>Okres:</b> '+esc(el('dateFrom').value || 'od początku')+' - '+esc(el('dateTo').value || 'do końca')+' &nbsp; <b>Liczba:</b> '+filtered.length+'</p><table><thead><tr><th>Data</th><th>Imię i nazwisko</th><th>Wiek</th><th>Powód zgłoszenia</th></tr></thead><tbody>'+rows+'</tbody></table>';
+    window.print();
+  }
+
+  async function handleFiles(files){
+    var added = 0;
+    for(var i=0;i<files.length;i++){
+      var file = files[i];
+      var text = await file.text();
+      var items = extractJsonObjectsFromText(text);
+      for(var j=0;j<items.length;j++){
+        if(items[j] && typeof items[j] === 'object'){
+          records.push(normalizeRecord(items[j],file.name));
+          added++;
+        }
+      }
+    }
+    dedupe(); saveLocal(); render(); alert('Wczytano wpisów: ' + added);
+  }
+
+  function exportJson(){
+    var blob = new Blob([JSON.stringify(records,null,2)],{type:'application/json'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = 'historia-triage-' + todayISO() + '.json';
+    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  }
+
+  function clearAll(){
+    if(!confirm('Wyczyścić całą lokalną bazę historii?')) return;
+    records = []; localStorage.removeItem(STORAGE_KEY); render();
+  }
+
+  function doLogin(){
+    if(el('loginPassword').value === APP_PASSWORD){
+      el('loginScreen').style.display = 'none';
+      el('app').style.display = 'block';
+      sessionStorage.setItem('triage_history_auth','1');
+    }else{
+      el('loginError').style.display = 'block';
+      el('loginPassword').value = '';
+      el('loginPassword').focus();
+    }
+  }
+
+  el('btnLogin').addEventListener('click',doLogin);
+  el('loginPassword').addEventListener('keydown',function(e){ if(e.key === 'Enter') doLogin(); });
+  if(sessionStorage.getItem('triage_history_auth') === '1'){
+    el('loginScreen').style.display = 'none';
+    el('app').style.display = 'block';
+  }
+
+  el('fileInput').addEventListener('change',function(e){ handleFiles(Array.prototype.slice.call(e.target.files)); });
+  ['searchInput','yearFilter','monthFilter','dateFrom','dateTo'].forEach(function(id){ el(id).addEventListener('input',render); });
+  el('btnResetFilters').addEventListener('click',resetFilters);
+  el('btnPrintList').addEventListener('click',printList);
+  el('btnSaveLocal').addEventListener('click',function(){ saveLocal(); alert('Zapisano lokalnie w przeglądarce.'); });
+  el('btnExport').addEventListener('click',exportJson);
+  el('btnClearAll').addEventListener('click',clearAll);
+  el('btnCloseModal').addEventListener('click',closePreview);
+  el('btnEditOne').addEventListener('click',function(){ if(activePreviewId) openEdit(activePreviewId); });
+  el('btnPrintOne').addEventListener('click',function(){ if(activePreviewId) printOne(activePreviewId); });
+  el('previewModal').addEventListener('click',function(e){ if(e.target === el('previewModal')) closePreview(); });
+  document.addEventListener('keydown',function(e){ if(e.key === 'Escape') closePreview(); });
+
+  loadLocal();
+  render();
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('./service-worker.js').catch(function(err){
+      console.warn('Service Worker registration failed:', err);
+    });
+  });
+}
+</script>
+
+</body>
+</html>
